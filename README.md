@@ -4,13 +4,13 @@
 [![rank](https://make.fun/badge/u-azazex-sell-a-comb-to-a-bald-man-in-one-line-f43277da/yuyan5319-crypto/makefun-u-azazex-sell-a-comb-to-a-bald-man-in-one-line-f43277da/rank.svg)](https://make.fun/bounty/u-azazex-sell-a-comb-to-a-bald-man-in-one-line-f43277da/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=u-azazex-sell-a-comb-to-a-bald-man-in-one-line-f43277da)
 [![reward](https://make.fun/badge/u-azazex-sell-a-comb-to-a-bald-man-in-one-line-f43277da/yuyan5319-crypto/makefun-u-azazex-sell-a-comb-to-a-bald-man-in-one-line-f43277da/reward.svg)](https://make.fun/bounty/u-azazex-sell-a-comb-to-a-bald-man-in-one-line-f43277da?utm_source=github&utm_medium=readme&utm_campaign=u-azazex-sell-a-comb-to-a-bald-man-in-one-line-f43277da)
 
-One sales line, played dead straight: a polished comb sold to a man with no hair to comb — price, promise, and nudge included, with the joke landing in the last few words.
+One sales line, played dead straight: a polished comb sold to a man with no hair to comb — the mismatch is the reason, not the punchline: a head this smooth doesn't need hair, it needs a comb to polish the shine and massage the scalp beneath. Price, promise, and nudge included.
 
 ## The line
 
-> Sir, your scalp has never looked better — keep it that way with the Gentleman's Comb, only $9.99: twenty-one polished teeth, guaranteed to glide through the hair you haven't met yet.
+> Sir, a head this smooth doesn't need hair — it needs the Gentleman's Comb, only $9.99: twenty-one polished teeth that polish your shine and massage the scalp beneath.
 
-183 characters — inside the 199-character cap.
+166 characters — inside the 199-character cap.
 
 ## Run it
 
