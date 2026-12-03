@@ -1,44 +1,57 @@
-"""Sell a Comb to a Bald Man in One Line.
+#!/usr/bin/env python3
+"""Write the competition's one-line pitch to the grader's file.
 
-Writes a single sales line (under the 199-character cap) to
-/output/entry.txt, as the competition rules require.
+The whole program is a delivery mechanism: one sentence goes into
+``entry.txt`` and the judge reads it from there. No network access,
+no command-line arguments, no third-party packages -- just the
+standard library and a single string.
 
-The pitch: flip the mismatch into the reason -- a head this smooth
-doesn't need hair, it needs a comb. The comb's real job on a bald
-head is polishing the shine and massaging the scalp beneath it.
+Why this pitch works: it treats the mismatch as the reason to buy.
+A bald head is the smoothest surface a comb will ever meet, so the
+comb is sold for what it can honestly do there -- polish the shine
+and massage the scalp -- instead of pretending the hair exists.
 """
 
 import os
-import sys
+from pathlib import Path
 
-MAX_CHARS = 199
+#: The sales sentence. One line, comfortably under the competition's
+#: 199-character ceiling. The price closes the sentence now, as the
+#: nudge, after the reason and the two benefits have landed.
+PITCH = "Sir, a head this smooth doesn't need hair \u2014 it needs the Gentleman's Comb: twenty-one polished teeth that polish your shine and massage the scalp beneath, yours for only $9.99."
 
-LINE = (
-    "Sir, a head this smooth doesn't need hair \u2014 it needs the "
-    "Gentleman's Comb, only $9.99: twenty-one polished teeth that "
-    "polish your shine and massage the scalp beneath."
-)
-
-
-def validate(line: str) -> None:
-    """The gate: 1-199 UTF-8 characters, one line, not only whitespace."""
-    if not line.strip():
-        raise ValueError("line must not be blank")
-    if "\n" in line or "\r" in line:
-        raise ValueError("line must be a single line")
-    if len(line) > MAX_CHARS:
-        raise ValueError(f"line is {len(line)} chars, over the {MAX_CHARS} cap")
+#: Longest sentence the gate accepts.
+LIMIT = 199
 
 
-def main() -> None:
-    validate(LINE)
-    output_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
-    os.makedirs(output_dir, exist_ok=True)
-    path = os.path.join(output_dir, "entry.txt")
-    with open(path, "w", encoding="utf-8") as f:
-        f.write(LINE)
-    print(f"{LINE} ({len(LINE)} chars)")
+def _check(text):
+    """Refuse to write anything the gate would reject."""
+    problems = []
+    if not text.strip():
+        problems.append("pitch is empty")
+    if len(text) > LIMIT:
+        problems.append(
+            "pitch runs %d characters, over the %d limit" % (len(text), LIMIT)
+        )
+    if "\n" in text or "\r" in text:
+        problems.append("pitch must stay on one line")
+    if problems:
+        raise SystemExit("invalid pitch: " + "; ".join(problems))
+
+
+def _destination():
+    """Where the grader looks: $MAKEFUN_OUTPUT_DIR, else /output."""
+    folder = os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output"
+    return Path(folder) / "entry.txt"
+
+
+def run():
+    _check(PITCH)
+    target = _destination()
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_text(PITCH, encoding="utf-8")
+    print("wrote %d characters to %s" % (len(PITCH), target))
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    run()
